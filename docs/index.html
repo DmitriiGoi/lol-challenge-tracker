@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoL Challenge Tracker</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0f14;
+        --panel: #121822;
+        --border: rgba(120, 170, 255, 0.18);
+        --accent: #40c882;
+        --accent-soft: rgba(64, 200, 130, 0.15);
+        --text: #e8edf4;
+        --muted: #8b9bb4;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: radial-gradient(1200px 600px at 50% -10%, #16202c, var(--bg));
+        color: var(--text);
+        line-height: 1.55;
+      }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 64px 20px 80px; }
+      .badge {
+        display: inline-block;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid rgba(64, 200, 130, 0.4);
+        border-radius: 999px;
+        padding: 4px 12px;
+        margin-bottom: 20px;
+      }
+      h1 { font-size: 34px; margin: 0 0 12px; line-height: 1.15; }
+      .lead { font-size: 18px; color: var(--muted); margin: 0 0 36px; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 18px 0;
+      }
+      h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: #c9d6ea; margin: 0 0 14px; }
+      ul { margin: 0; padding-left: 20px; }
+      li { margin: 6px 0; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .chip {
+        font-size: 13px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        border: 1px solid rgba(64, 200, 130, 0.4);
+        color: #86efac;
+      }
+      a { color: #7fb0ff; }
+      .foot { margin-top: 40px; font-size: 13px; color: var(--muted); }
+      .disclaimer { margin-top: 28px; font-size: 12px; color: #6b7688; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <span class="badge">Overwolf overlay · League of Legends</span>
+      <h1>LoL Challenge Tracker</h1>
+      <p class="lead">
+        Know exactly which collection challenges a champion would complete —
+        right in the champion-select screen, before you lock in.
+      </p>
+
+      <div class="card">
+        <h2>What it does</h2>
+        <p>
+          During champion select, the overlay reads the local League Client (LCU)
+          API to detect the champion you are hovering or have locked in, then
+          shows which of your <strong>collection challenges</strong> that champion
+          would progress — and which are already completed on it. No more alt-tabbing
+          out of the client to check your challenge grids.
+        </p>
+        <div class="chips" aria-label="Tracked challenges">
+          <span class="chip">Pentakills on different champions</span>
+          <span class="chip">S- in ARAM</span>
+          <span class="chip">Flawless (no-death) wins</span>
+          <span class="chip">S+ on Summoner's Rift</span>
+          <span class="chip">Wins on different champions</span>
+          <span class="chip">Mastery level 10</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>How it works</h2>
+        <ul>
+          <li>Reads champion-select state via <code>/lol-champ-select/v1/session</code>.</li>
+          <li>Reads the player's own challenge progress via <code>/lol-challenges/v1/challenges/local-player</code>, including per-champion completion for collection challenges.</li>
+          <li>Champion names and icons come from Data Dragon (static CDN).</li>
+          <li>Strictly read-only. Processes only the logged-in player's own data, locally on their machine. No account credentials are collected, and the app is not monetized.</li>
+        </ul>
+      </div>
+
+      <p class="foot">
+        Source code:
+        <a href="https://github.com/DmitriiGoi/lol-challenge-tracker">github.com/DmitriiGoi/lol-challenge-tracker</a>
+      </p>
+
+      <p class="disclaimer">
+        LoL Challenge Tracker isn't endorsed by Riot Games and doesn't reflect the
+        views or opinions of Riot Games or anyone officially involved in producing
+        or managing Riot Games properties. Riot Games and all associated properties
+        are trademarks or registered trademarks of Riot Games, Inc.
+      </p>
+    </main>
+  </body>
+</html>
